@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Car Racing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://www.bing.com/images/search?view=detailV2&ccid=5UK1XbhK&id=A341AFE563A255FBED6DB21F13298827A384BFB5&thid=OIP.5UK1XbhKlhKW5xKHEgpWTAHaHa&mediaurl=https%3a%2f%2fimg.freepik.com%2fpremium-photo%2fcreative-icon-set-titles-mobile-app-designs_925962-65361.jpg&exph=626&expw=626&q=car+game+logo&mode=overlay&FORM=IQFRBA&ck=2A87F1445F7D85250329BA1A96CB6305&selectedIndex=0&idpp=serp" type="image/jpge">
+    
+</head>
+<body>
+    <!-- Start Screen Fullscreen Overlay -->
+    <div id="start-screen" class="full-screen-menu">
+        <h1 class="mega-title">RETRO RACING</h1>
+        <div id="auth-status-container"></div>
+        <div class="difficulty-select">
+            <button class="btn small diff-btn active" data-diff="easy">EASY</button>
+            <button class="btn small diff-btn" data-diff="medium">MEDIUM</button>
+            <button class="btn small diff-btn" data-diff="hard">HARD</button>
+        </div>
+        <button id="btn-start" class="btn mega-btn">START ENGINE</button>
+        <div class="menu-buttons">
+            <button id="btn-show-login" class="btn small">LOGIN</button>
+            <button id="btn-show-register" class="btn small">REGISTER</button>
+            <button id="btn-show-leaderboard" class="btn small">LEADERBOARD</button>
+        </div>
+    </div>
+
+    <!-- Modal Elements remain full-screen -->
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-login">&times;</span>
+            <h2>LOGIN</h2>
+            <form id="login-form">
+                <input type="text" id="login-username" placeholder="Username" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="btn">LOGIN</button>
+            </form>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-register">&times;</span>
+            <h2>REGISTER</h2>
+            <form id="register-form">
+                <input type="text" id="register-username" placeholder="Username" required>
+                <input type="password" id="register-password" placeholder="Password" required>
+                <button type="submit" class="btn">REGISTER</button>
+            </form>
+            <p id="register-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboard-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-leaderboard">&times;</span>
+            <h2>TOP RACERS</h2>
+            <div id="leaderboard-list">
+                <!-- Loaded dynamically -->
+                <p>Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game View (hidden initially) -->
+    <div id="app" class="hidden">
+        <div id="game-container">
+            <canvas id="gameCanvas" width="400" height="600"></canvas>
+            
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="screen hidden">
+                <h1>GAME OVER</h1>
+                <p>SCORE: <span id="final-score">0</span></p>
+                <p id="high-score-msg" class="hidden">NEW HIGH SCORE!</p>
+                <button id="btn-restart" class="btn">PLAY AGAIN</button>
+                <button id="btn-main-menu" class="btn small mt-10">MAIN MENU</button>
+            </div>
+
+            <!-- Score Display (In Game) -->
+            <div id="hud" class="hidden">
+                <div class="hud-item">SCORE: <span id="hud-score">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
